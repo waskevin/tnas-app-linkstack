@@ -1,9 +1,6 @@
 services:
   linkstack:
-    image: 
-linkstackorg/linkstack
-:
-v4.8.8
+    image: linkstackorg/linkstack:v4.8.8
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
