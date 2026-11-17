@@ -1,0 +1,13 @@
+{
+  "name": "LinkStack",
+  "source": "https://linkstack.org/",
+  "docker_image": "linkstackorg/linkstack:v4.8.8",
+  "version": "v4.8.8",
+  "repository": "https://github.com/waskevin/tnas-app-linkstack",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "LinkStack container application prepared for TerraMaster TOS",
+  "submission_status": "not_submitted"
+}
