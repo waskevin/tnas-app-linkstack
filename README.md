@@ -1,10 +1,10 @@
 # LinkStack for TerraMaster TOS
 
-TOS 应用仓库说明：LinkStack 的容器化部署与应用中心打包准备。
+LinkStack  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
-LinkStack 是一个可在自有 NAS 上运行的容器应用。
+LinkStack 是一个自托管、可定制的个人链接主页和链接分享平台。
 
 - 上游项目：https://linkstack.org/
 - Docker 镜像：linkstackorg/linkstack:v4.8.8
@@ -25,7 +25,7 @@ LinkStack 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name linkstack --restart unless-stopped -e TZ=Asia/Shanghai linkstackorg/linkstack:v4.8.8
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Docker 镜像暴露 HTTP 80 和 HTTPS 443，并将站点数据挂载到 `/htdocs`；本 TOS 包映射宿主端口 10041/10441，并持久化 `/htdocs`。
 
 ## 配置与数据
 
@@ -39,7 +39,6 @@ docker run -d --name linkstack --restart unless-stopped -e TZ=Asia/Shanghai link
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 LinkStack 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
