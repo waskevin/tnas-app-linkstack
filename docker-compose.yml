@@ -4,3 +4,10 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      HTTP_SERVER_NAME: ${HTTP_SERVER_NAME:-localhost}
+      HTTPS_SERVER_NAME: ${HTTPS_SERVER_NAME:-localhost}
+    ports:
+      - "10041:80"
+      - "10441:443"
+    volumes:
+      - ./htdocs:/htdocs
